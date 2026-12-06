@@ -4,19 +4,26 @@ services:
     name: n8n-service
     runtime: image
     plan: free
+
     image:
       url: docker.io/n8nio/n8n:latest
 
     envVars:
+      # Render and n8n port configuration
+      - key: PORT
+        value: "5678"
+
       - key: N8N_PORT
-        value: "10000"
+        value: "5678"
 
       - key: N8N_LISTEN_ADDRESS
         value: "0.0.0.0"
 
+      # n8n encryption
       - key: N8N_ENCRYPTION_KEY
         generateValue: true
 
+      # Supabase PostgreSQL connection
       - key: DB_TYPE
         value: postgresdb
 
@@ -38,18 +45,21 @@ services:
       - key: DB_POSTGRESDB_SCHEMA
         value: n8n
 
+      # Database SSL
       - key: DB_POSTGRESDB_SSL_ENABLED
         value: "true"
 
       - key: DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED
         value: "false"
 
+      # n8n public URL configuration
       - key: N8N_PROTOCOL
         value: https
 
       - key: WEBHOOK_URL
         value: https://n8n-service.onrender.com/
 
+      # Timezone
       - key: GENERIC_TIMEZONE
         value: Asia/Kolkata
 
