@@ -9,9 +9,11 @@ services:
 
     envVars:
       - key: N8N_PORT
-          value: "10000"
+        value: "10000"
+
       - key: N8N_LISTEN_ADDRESS
-          value: 0.0.0.0
+        value: "0.0.0.0"
+
       - key: N8N_ENCRYPTION_KEY
         generateValue: true
 
@@ -39,8 +41,14 @@ services:
       - key: DB_POSTGRESDB_SSL_ENABLED
         value: "true"
 
+      - key: DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+
       - key: N8N_PROTOCOL
         value: https
+
+      - key: WEBHOOK_URL
+        value: https://n8n-service.onrender.com/
 
       - key: GENERIC_TIMEZONE
         value: Asia/Kolkata
